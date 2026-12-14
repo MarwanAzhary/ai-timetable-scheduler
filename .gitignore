@@ -1,9 +1,4 @@
-__pycache__/
 .venv/
 __pycache__/
 *.pyc
-
-
-ZEMAS_Final_Version/
-final_version/
-
+.pytest_cache/

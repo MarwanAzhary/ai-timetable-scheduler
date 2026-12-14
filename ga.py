@@ -1,6 +1,6 @@
 import random
 import sys
-sys.path.append("ZEMAS_Final_Version/member5_v2")
+sys.path.append("evaluation/ga_ma")
 from fitness import get_cost
 from timetable import make_table, copy_table, check_constraints, rooms
 

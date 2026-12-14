@@ -11,18 +11,18 @@ import plotly.express as px
 
 PROJECT_ROOT = Path(__file__).resolve().parent
 MEMBER4_DIR = PROJECT_ROOT / "Member4_Final"
-MEMBER5_DIR = PROJECT_ROOT / "ZEMAS_Final_Version" / "member5_v2"
-RESULTS_DIR = MEMBER5_DIR / "results"
+EVAL_DIR = PROJECT_ROOT / "evaluation" / "ga_ma"
+RESULTS_DIR = EVAL_DIR / "results"
 
 # Set module search priority:
-# Member 5 first, then Member 4, then the project root.
-for folder in (MEMBER5_DIR, MEMBER4_DIR, PROJECT_ROOT):
+# Evaluation module first, then Member 4, then the project root.
+for folder in (EVAL_DIR, MEMBER4_DIR, PROJECT_ROOT):
     folder_string = str(folder)
     if folder_string in sys.path:
         sys.path.remove(folder_string)
 
 sys.path[:0] = [
-    str(MEMBER5_DIR),
+    str(EVAL_DIR),
     str(MEMBER4_DIR),
     str(PROJECT_ROOT),
 ]
@@ -89,8 +89,8 @@ except Exception as exc:
 if not DATA_READY:
     st.error(
         "The project modules could not be loaded. Make sure you run Streamlit "
-        "from the AI-PROJECT root and that the Member4_Final, "
-        "ZEMA'S_Final_Version/member5_v2, and data folders are present."
+        "from the project root and that the required folders (Member4_Final, "
+        "evaluation/ga_ma, and data) are present."
     )
     st.exception(DATA_ERROR)
     st.stop()
